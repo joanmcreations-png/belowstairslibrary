@@ -74,7 +74,18 @@ details p{margin:10px 0 0;color:var(--soft)}
 footer{padding:44px 0 70px;text-align:center;font-size:14px;color:var(--soft)}
 footer a{color:var(--soft);margin:0 10px}
 .center{text-align:center}
- @media(max-width:860px){
+ .bonus{display:flex;gap:14px;align-items:center;background:#fff8e8;border:1px dashed var(--gold);padding:12px 14px;border-radius:6px;margin:16px 0 4px;font-size:15.5px;line-height:1.45}
+.bonus b{color:var(--wine)}.bonus .gift{font-size:28px}
+.pop{position:fixed;inset:0;background:rgba(31,45,69,.62);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.pop.on{display:flex}
+.popbox{background:var(--cream);max-width:440px;width:100%;border-radius:10px;padding:28px 24px 22px;text-align:center;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.35);border:1px solid var(--gold);max-height:92vh;overflow:auto}
+.popbox img{width:120px;height:150px;object-fit:cover;object-position:center 20%;border-radius:50%;border:5px solid var(--gold);margin:0 auto 10px}
+.popbox h3{font-size:30px;margin-bottom:6px}
+.popbox p{margin:0 0 14px;color:var(--soft)}
+.popbox .btn{display:block;width:100%;margin-top:10px}
+.popx{position:absolute;top:8px;right:12px;background:none;border:0;font-size:30px;color:var(--soft);cursor:pointer;line-height:1}
+.nothanks{display:inline-block;margin-top:12px;font-size:14px;color:var(--soft);background:none;border:0;text-decoration:underline;cursor:pointer}
+@media(max-width:860px){
 body{font-size:18.5px;line-height:1.65}
 .wrap{padding:0 18px}
 h1{font-size:42px}h2{font-size:34px}h3{font-size:30px}
@@ -113,7 +124,7 @@ details p{font-size:18px}
     <p class="sub">How the housemaids cleaned it, how the footmen laid the table, and the true story of the people below stairs. Three beautiful books, one download.</p>
     <div class="price">$39 <s>$72</s> <span class="save">Save $33</span></div>
     <div class="small">3 illustrated PDF books + the Household Planner · 256 pages · instant download</div>
-    <p style="margin-top:20px"><a class="btn" data-product="bundle" href="#order">Get the Collection · $39</a></p>
+    <div class="bonus"><span class="gift">🎁</span><span><b>Order today and get two free gifts:</b> the 20-page Household Planner and Margaret's printable Weekly Cleaning Checklist, included with the Collection.</span></div><p style="margin-top:14px"><a class="btn" data-product="bundle" href="#order">Get the Collection · $39</a></p>
     <div class="trust"><span>30-day money-back guarantee</span><span>Pay once, no subscription</span><span>Read on any device or print at home</span></div>
   </div>
 </div>
@@ -269,6 +280,30 @@ details p{font-size:18px}
   <p>Sold through Gumroad, the merchant of record · © 2026 Margaret's Household Library<br>Margaret is a fictional character presented with AI. Not affiliated with or endorsed by the Royal Household.</p>
 </div></footer>
 
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="A gift from Margaret">
+<div class="popbox"><button class="popx" aria-label="Close" onclick="closePop()">×</button>
+<img src="img/m_tea.jpg" alt="Margaret">
+<div class="kicker">Before you go, dear</div>
+<h3>A little gift from Margaret</h3>
+<p>Get the whole Below Stairs Collection today for <b>$39</b> instead of $72, and I'll add the <b>Household Planner</b> and the printable <b>Weekly Cleaning Checklist</b> free.</p>
+<a class="btn" data-product="bundle" href="#">Yes, I'd like the Collection · $39</a>
+<a class="btn ghost" data-product="checklist" href="#">Just send me the free checklist</a>
+<button class="nothanks" onclick="closePop()">No thank you</button>
+</div></div>
+<script>
+(function(){
+  var KEY='mbs_pop_seen', shown=false;
+  function seen(){try{return sessionStorage.getItem(KEY)}catch(e){return null}}
+  function mark(){try{sessionStorage.setItem(KEY,'1')}catch(e){}}
+  function open(){if(shown||seen())return;shown=true;mark();document.getElementById('pop').classList.add('on')}
+  window.closePop=function(){document.getElementById('pop').classList.remove('on')};
+  document.getElementById('pop').addEventListener('click',function(e){if(e.target.id==='pop')closePop()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()});
+  document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<10)open()});
+  setTimeout(open,45000);
+  window.addEventListener('scroll',function(){var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.7)open()},{passive:true});
+})();
+</script>
 <script>
 // "?wanted=true" opens Gumroad checkout directly.
 const LINKS = { handbook:"https://margaretbelowstairs.gumroad.com/l/handbook", tea:"https://margaretbelowstairs.gumroad.com/l/tea-and-table", history:"https://margaretbelowstairs.gumroad.com/l/palace-doors", bundle:"https://margaretbelowstairs.gumroad.com/l/collection", checklist:"https://margaretbelowstairs.gumroad.com/l/checklist" };
