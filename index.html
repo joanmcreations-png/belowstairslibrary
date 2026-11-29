@@ -22,7 +22,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0
 .logo{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--navy);text-decoration:none}
 .logo span{color:var(--wine)}
 nav .links a{margin-left:22px;color:var(--navy);text-decoration:none;font-size:15px}
-nav .links a.cta{background:var(--wine);color:#fff;padding:8px 16px;border-radius:3px}
+nav .links a.cta{background:var(--wine);color:#fff;padding:9px 16px;border-radius:3px;white-space:nowrap}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;color:var(--navy);line-height:1.12;margin:0 0 12px}
 h1{font-size:clamp(38px,5.6vw,60px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:26px}
 .kicker{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--wine);margin-bottom:10px}
@@ -80,7 +80,7 @@ body{font-size:18.5px;line-height:1.65}
 h1{font-size:42px}h2{font-size:34px}h3{font-size:30px}
 .sub{font-size:20px}
 .hero{padding:22px 0 40px;gap:26px}
-.heroimg{max-width:520px;margin:0 auto}
+.heroimg{width:100%;max-width:520px;margin:0 auto}
 .btn{display:block;width:100%;font-size:19px;padding:19px 20px}
 .price{font-size:52px}
 .trust{font-size:15.5px;flex-direction:column;gap:6px}
@@ -96,14 +96,14 @@ details p{font-size:18px}
 .offer table{font-size:16.5px}
 .banner{font-size:15px}
 .small{font-size:15px}
-.hero,.note,.offer,.book,.book.rev{grid-template-columns:1fr}.book.rev .img{order:0}.stats{grid-template-columns:repeat(3,1fr)}nav .links a:not(.cta){display:none}.offer{padding:28px}section{padding:56px 0}}
+.hero,.note,.offer,.book,.book.rev{grid-template-columns:minmax(0,1fr)}.book.rev .img{order:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links a:not(.cta){display:none}.offer{padding:28px}section{padding:56px 0}}
 </style></head><body>
 
 <div class="banner">The Below Stairs Collection: <b>all three books + the Household Planner for $39</b> instead of $72 · Instant download</div>
 
 <div class="wrap">
 <nav><a class="logo" href="#">Margaret's <span>Household Library</span></a>
-<div class="links"><a href="#books">The Books</a><a href="#inside">Inside</a><a href="#margaret">Margaret</a><a href="#questions">Questions</a><a class="cta" data-product="bundle" href="#order">Get the Collection</a></div></nav>
+<div class="links"><a href="#books">The Books</a><a href="#inside">Inside</a><a href="#margaret">Margaret</a><a href="#questions">Questions</a><a class="cta" data-product="bundle" href="#order">Get it · $39</a></div></nav>
 
 <div class="hero">
   <img class="heroimg" src="img/collection_tall.jpg" alt="The Below Stairs Collection: three books by Margaret">
