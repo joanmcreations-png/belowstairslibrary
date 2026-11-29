@@ -36,7 +36,7 @@ section{padding:76px 0;border-bottom:1px solid var(--line)}
 ul.ticks{list-style:none;padding:0;margin:16px 0}
 ul.ticks li{padding-left:28px;position:relative;margin:7px 0}
 ul.ticks li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:600}
-.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding:52px 0 64px}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;padding:52px 0 64px}
 .hero img{border-radius:6px;box-shadow:0 24px 50px rgba(31,45,69,.18)}
 .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:var(--soft)}
 .trust span::before{content:"✦ ";color:var(--gold)}
@@ -44,9 +44,9 @@ ul.ticks li::before{content:"✓";position:absolute;left:0;color:var(--gold);fon
 .stat{background:var(--ivory);border:1px solid var(--line);padding:22px 8px}
 .stat b{display:block;font-family:'Cormorant Garamond',serif;font-size:44px;color:var(--wine);line-height:1}
 .stat span{font-size:14px;color:var(--soft)}
-.book{display:grid;grid-template-columns:1.1fr 1fr;gap:52px;align-items:center;margin:56px 0}
-.book.rev{grid-template-columns:1fr 1.1fr}.book.rev .img{order:2}
-.book .img img{border-radius:6px;box-shadow:0 18px 40px rgba(31,45,69,.16)}
+.book{display:grid;grid-template-columns:1fr 1.2fr;gap:52px;align-items:center;margin:56px 0}
+.book.rev{grid-template-columns:1.2fr 1fr}.book.rev .img{order:2}
+.book .img img{max-width:440px;margin:0 auto;border-radius:4px}
 .book .num{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:18px;letter-spacing:3px;text-transform:uppercase}
 .book .meta{font-size:14px;color:var(--soft);margin-top:-4px}
 .book .alone{font-size:14.5px;margin-top:10px}
@@ -73,7 +73,29 @@ details p{margin:10px 0 0;color:var(--soft)}
 footer{padding:44px 0 70px;text-align:center;font-size:14px;color:var(--soft)}
 footer a{color:var(--soft);margin:0 10px}
 .center{text-align:center}
-@media(max-width:860px){.hero,.note,.offer,.book,.book.rev{grid-template-columns:1fr}.book.rev .img{order:0}.stats{grid-template-columns:repeat(3,1fr)}nav .links a:not(.cta){display:none}.offer{padding:28px}section{padding:56px 0}}
+ @media(max-width:860px){
+body{font-size:18.5px;line-height:1.65}
+.wrap{padding:0 18px}
+h1{font-size:42px}h2{font-size:34px}h3{font-size:30px}
+.sub{font-size:20px}
+.hero{padding:22px 0 40px;gap:26px}
+.heroimg{max-width:520px;margin:0 auto}
+.btn{display:block;width:100%;font-size:19px;padding:19px 20px}
+.price{font-size:52px}
+.trust{font-size:15.5px;flex-direction:column;gap:6px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.stat b{font-size:46px}.stat span{font-size:15.5px}
+.book{gap:22px;margin:44px 0}
+.book .img img{max-width:88%}
+ul.ticks li{margin:10px 0}
+.gallery figure{flex:0 0 82vw}
+.gallery figcaption{font-size:16px}
+summary{font-size:25px}
+details p{font-size:18px}
+.offer table{font-size:16.5px}
+.banner{font-size:15px}
+.small{font-size:15px}
+.hero,.note,.offer,.book,.book.rev{grid-template-columns:1fr}.book.rev .img{order:0}.stats{grid-template-columns:repeat(3,1fr)}nav .links a:not(.cta){display:none}.offer{padding:28px}section{padding:56px 0}}
 </style></head><body>
 
 <div class="banner">The Below Stairs Collection: <b>all three books + the Household Planner for $39</b> instead of $72 · Instant download</div>
@@ -83,7 +105,7 @@ footer a{color:var(--soft);margin:0 10px}
 <div class="links"><a href="#books">The Books</a><a href="#inside">Inside</a><a href="#margaret">Margaret</a><a href="#questions">Questions</a><a class="cta" data-product="bundle" href="#order">Get the Collection</a></div></nav>
 
 <div class="hero">
-  <img src="img/collection_hero.jpg" alt="The Below Stairs Collection: three books by Margaret">
+  <img class="heroimg" src="img/collection_tall.jpg" alt="The Below Stairs Collection: three books by Margaret">
   <div>
     <div class="kicker">The Below Stairs Collection</div>
     <h1>Keep your home the way the great houses were kept</h1>
@@ -111,7 +133,7 @@ footer a{color:var(--soft);margin:0 10px}
   <div class="center"><div class="kicker">What's in the Collection</div><h2>Three books from the world below stairs</h2><p class="sub" style="max-width:700px;margin:0 auto">Practical, beautiful and honest: real methods, real recipes and real history, with photographs on almost every page.</p></div>
 
   <div class="book">
-    <div class="img"><img src="img/hb_wide.jpg" alt="The Below Stairs Housekeeping Handbook"></div>
+    <div class="img"><img src="img/hb_cover.jpg" alt="The Below Stairs Housekeeping Handbook"></div>
     <div><div class="num">Book One</div><h3>The Below Stairs Housekeeping Handbook</h3><div class="meta">87 pages · 59 photographs · 7 printable pages</div>
     <p>The calm, room-by-room method the great houses used, cut down to the size of a modern home.</p>
     <ul class="ticks">
@@ -125,7 +147,7 @@ footer a{color:var(--soft);margin:0 10px}
   </div>
 
   <div class="book rev">
-    <div class="img"><img src="img/tt_wide.jpg" alt="Tea & Table"></div>
+    <div class="img"><img src="img/tt_cover.jpg" alt="Tea & Table"></div>
     <div><div class="num">Book Two</div><h3>Tea &amp; Table: Palace Etiquette at Home</h3><div class="meta">92 pages · 62 photographs · 55 recipes</div>
     <p>How the great houses poured, laid, served and welcomed, and how to do it beautifully in your own home.</p>
     <ul class="ticks">
@@ -139,7 +161,7 @@ footer a{color:var(--soft);margin:0 10px}
   </div>
 
   <div class="book">
-    <div class="img"><img src="img/pd_wide.jpg" alt="Behind the Palace Doors"></div>
+    <div class="img"><img src="img/pd_cover.jpg" alt="Behind the Palace Doors"></div>
     <div><div class="num">Book Three</div><h3>Behind the Palace Doors</h3><div class="meta">57 pages · 41 photographs · fully sourced</div>
     <p>The true story of the people who kept the royal households running, from Queen Victoria's servants to today.</p>
     <ul class="ticks">
@@ -153,7 +175,7 @@ footer a{color:var(--soft);margin:0 10px}
   </div>
 
   <div class="book rev">
-    <div class="img"><img src="img/pl_wide.jpg" alt="The Household Planner"></div>
+    <div class="img"><img src="img/pl_cover.jpg" alt="The Household Planner"></div>
     <div><div class="num">Free with the Collection</div><h3>The Household Planner</h3><div class="meta">20 printable pages</div>
     <p>Pin it inside a cupboard door, the way the housemaids did.</p>
     <ul class="ticks">
@@ -197,7 +219,7 @@ footer a{color:var(--soft);margin:0 10px}
 
 <section id="order"><div class="wrap">
   <div class="offer">
-    <img src="img/collection_wide.jpg" alt="The Below Stairs Collection">
+    <img src="img/collection_tall.jpg" alt="The Below Stairs Collection">
     <div>
       <div class="kicker" style="color:var(--gold)">Everything, in one download</div>
       <h2>The Below Stairs Collection</h2>
@@ -249,6 +271,6 @@ footer a{color:var(--soft);margin:0 10px}
 <script>
 // "?wanted=true" opens Gumroad checkout directly.
 const LINKS = { handbook:"https://margaretbelowstairs.gumroad.com/l/handbook", tea:"https://margaretbelowstairs.gumroad.com/l/tea-and-table", history:"https://margaretbelowstairs.gumroad.com/l/palace-doors", bundle:"https://margaretbelowstairs.gumroad.com/l/collection", checklist:"https://margaretbelowstairs.gumroad.com/l/checklist" };
-document.querySelectorAll('[data-product]').forEach(a=>{const u=LINKS[a.dataset.product]; if(u) a.href=u+(a.dataset.product==='checklist'?'':'?wanted=true');});
+document.querySelectorAll('[data-product]').forEach(a=>{const u=LINKS[a.dataset.product]; if(u) a.href=u+'?wanted=true';});
 </script>
 </body></html>
